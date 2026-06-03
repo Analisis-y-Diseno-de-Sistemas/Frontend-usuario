@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-fairplay-gray-light text-fairplay-black font-body;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-wide;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-fairplay-red text-white font-display font-bold uppercase tracking-widest px-6 py-3
+           border-2 border-fairplay-red hover:bg-fairplay-red-dark hover:border-fairplay-red-dark
+           transition-all duration-150 active:translate-y-px active:translate-x-px;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-fairplay-red font-display font-bold uppercase tracking-widest px-6 py-3
+           border-2 border-fairplay-red hover:bg-fairplay-red hover:text-white
+           transition-all duration-150;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-fairplay-gray-mid font-display font-semibold uppercase tracking-wider px-4 py-2
+           border-2 border-transparent hover:border-fairplay-gray-soft hover:text-fairplay-black
+           transition-all duration-150;
+  }
+
+  .card {
+    @apply bg-white border-2 border-fairplay-black;
+  }
+
+  .card-red {
+    @apply bg-white border-2 border-fairplay-red shadow-fp;
+  }
+
+  .badge-pending {
+    @apply bg-yellow-100 text-yellow-800 font-mono text-xs font-semibold px-2 py-0.5 uppercase tracking-wider;
+  }
+
+  .badge-approved {
+    @apply bg-green-100 text-green-800 font-mono text-xs font-semibold px-2 py-0.5 uppercase tracking-wider;
+  }
+
+  .badge-delivered {
+    @apply bg-blue-100 text-blue-800 font-mono text-xs font-semibold px-2 py-0.5 uppercase tracking-wider;
+  }
+
+  .badge-rejected {
+    @apply bg-red-100 text-fairplay-red font-mono text-xs font-semibold px-2 py-0.5 uppercase tracking-wider;
+  }
+
+  .input-fp {
+    @apply w-full border-2 border-fairplay-gray-soft bg-white px-4 py-2.5 font-body text-fairplay-black
+           focus:outline-none focus:border-fairplay-red transition-colors duration-150
+           placeholder:text-fairplay-gray-soft;
+  }
+
+  .label-fp {
+    @apply block font-display font-semibold uppercase tracking-wider text-xs text-fairplay-gray-mid mb-1;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #D0021B;
+}
+
+/* Animation delays for staggered reveals */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
