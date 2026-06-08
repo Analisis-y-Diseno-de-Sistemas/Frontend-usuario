@@ -11,7 +11,11 @@ import SolicitudesPage from './pages/SolicitudesPage';
 import SolicitudDetailPage from './pages/SolicitudDetailPage';
 import OrdenesPage from './pages/OrdenesPage';
 import PagosPage from './pages/PagosPage';
-
+import ContratosPage from './pages/ContratosPage';
+import PresupuestoPage from './pages/PresupuestoPage';
+import ProveedoresPage from './pages/ProveedoresPage';
+import ProductosPage from './pages/ProductosPage';
+import ReportesPage from './pages/ReportesPage';
 const App: React.FC = () => {
   return (
     <BrowserRouter>
@@ -31,6 +35,11 @@ const App: React.FC = () => {
               <Route element={<Layout><OrdenesPage /></Layout>} path="/ordenes" />
               <Route element={<Layout><OrdenesPage /></Layout>} path="/ordenes/:id" />
               <Route element={<Layout><PagosPage /></Layout>} path="/pagos" />
+              <Route element={<Layout><ContratosPage /></Layout>} path="/contratos" />
+              <Route element={<Layout><PresupuestoPage /></Layout>} path="/presupuesto" />
+              <Route element={<Layout><ProveedoresPage /></Layout>} path="/proveedores" />
+              <Route element={<Layout><ProductosPage /></Layout>} path="/productos" />
+              <Route element={<Layout><ReportesPage /></Layout>} path="/reportes" />
             </Route>
 
             {/* 404 fallback */}

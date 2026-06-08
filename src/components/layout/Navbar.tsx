@@ -23,6 +23,11 @@ const todosLosLinks = [
   { to: '/solicitudes',label: 'Solicitudes', roles: ['Compras', 'Finanzas', 'Gerencia'] },
   { to: '/ordenes',    label: 'Órdenes',     roles: ['Compras', 'Finanzas', 'Gerencia'] },
   { to: '/pagos',      label: 'Pagos',       roles: ['Compras', 'Finanzas', 'Gerencia'] },
+  { to: '/proveedores',label: 'Proveedores', roles: ['Gerencia'] },
+  { to: '/productos',  label: 'Productos',   roles: ['Gerencia'] },
+  { to: '/contratos',  label: 'Contratos',   roles: ['Finanzas'] },
+  { to: '/presupuesto',label: 'Presupuesto', roles: ['Finanzas', 'Gerencia'] },
+  { to: '/reportes',   label: 'Reportes',    roles: ['Gerencia'] },
 ];
 
 const navLinks = todosLosLinks.filter(
@@ -38,10 +43,8 @@ const navLinks = todosLosLinks.filter(
 
           {/* Logo */}
           <Link to="/catalogo" className="flex items-center gap-3 group">
-            <div className="bg-fairplay-red px-3 py-1.5 group-hover:bg-fairplay-red-dark transition-colors">
-              <span className="font-display font-black text-white text-xl tracking-widest uppercase">
-                FAIR<span className="text-fairplay-gray-light">PLAY</span>
-              </span>
+            <div className="bg-black px-3 py-1.5 transition-colors flex items-center justify-center">
+              <img src="/fairplay.logo.webp" alt="Fairplay" className="h-6 w-auto" />
             </div>
             <span className="font-display font-semibold text-fairplay-gray-soft text-xs uppercase tracking-widest hidden sm:block">
               Portal de Compras

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Plus, Eye, ChevronRight, CheckCircle } from 'lucide-react';
+import { Plus, ChevronRight, CheckCircle } from 'lucide-react';
 import { solicitudService } from '../services/api';
 import type { SolicitudCompra } from '../types';
 import { PageHeader, LoadingSpinner, EmptyState, StatusBadge } from '../components/ui';

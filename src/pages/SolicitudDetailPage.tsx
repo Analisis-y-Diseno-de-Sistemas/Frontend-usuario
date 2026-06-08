@@ -1,17 +1,59 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Package } from 'lucide-react';
+import { ArrowLeft, Package, CheckCircle, XCircle } from 'lucide-react';
 import { solicitudService } from '../services/api';
 import type { SolicitudCompra } from '../types';
 import { LoadingSpinner, StatusBadge } from '../components/ui';
+import { useAuth } from '../context/AuthContext';
+import Swal from 'sweetalert2';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
 const SolicitudDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { usuario } = useAuth();
   const [solicitud, setSolicitud] = useState<SolicitudCompra | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const esFinanzas = usuario?.rol === 'Finanzas';
+
+  const handleAprobar = async () => {
+    const result = await Swal.fire({
+      title: '¿Aprobar esta solicitud?',
+      text: `Se aprobará la solicitud #${solicitud?.idSolicitud} por ${formatPrice(solicitud?.montoTotal ?? 0)}`,
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#D0021B',
+      cancelButtonColor: '#4A4A4A',
+      confirmButtonText: 'Sí, aprobar',
+      cancelButtonText: 'Cancelar',
+    });
+    if (result.isConfirmed && solicitud) {
+      setSolicitud({ ...solicitud, estado: 'Aprobada' });
+      Swal.fire({ title: '¡Aprobada!', text: 'La solicitud fue aprobada exitosamente.', icon: 'success', confirmButtonColor: '#D0021B' });
+    }
+  };
+
+  const handleRechazar = async () => {
+    const result = await Swal.fire({
+      title: '¿Rechazar esta solicitud?',
+      text: `Se rechazará la solicitud #${solicitud?.idSolicitud}`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#D0021B',
+      cancelButtonColor: '#4A4A4A',
+      confirmButtonText: 'Sí, rechazar',
+      cancelButtonText: 'Cancelar',
+      input: 'textarea',
+      inputLabel: 'Motivo del rechazo (opcional)',
+      inputPlaceholder: 'Ingrese el motivo...',
+    });
+    if (result.isConfirmed && solicitud) {
+      setSolicitud({ ...solicitud, estado: 'Rechazada', observaciones: result.value || solicitud.observaciones });
+      Swal.fire({ title: 'Rechazada', text: 'La solicitud fue rechazada.', icon: 'info', confirmButtonColor: '#D0021B' });
+    }
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -59,7 +101,27 @@ const SolicitudDetailPage: React.FC = () => {
                   {solicitud.descripcion}
                 </p>
               </div>
-              <StatusBadge status={solicitud.estado} />
+              <div className="flex items-center gap-3">
+                <StatusBadge status={solicitud.estado} />
+                {esFinanzas && solicitud.estado === 'Pendiente' && (
+                  <div className="flex gap-2">
+                    <button
+                      onClick={handleAprobar}
+                      className="flex items-center gap-1 text-xs font-display font-bold uppercase tracking-wider text-green-700 hover:text-green-900 border-2 border-green-600 px-3 py-1.5 hover:bg-green-50 transition-colors"
+                    >
+                      <CheckCircle size={14} />
+                      Aprobar
+                    </button>
+                    <button
+                      onClick={handleRechazar}
+                      className="flex items-center gap-1 text-xs font-display font-bold uppercase tracking-wider text-red-700 hover:text-red-900 border-2 border-red-600 px-3 py-1.5 hover:bg-red-50 transition-colors"
+                    >
+                      <XCircle size={14} />
+                      Rechazar
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4 text-sm">

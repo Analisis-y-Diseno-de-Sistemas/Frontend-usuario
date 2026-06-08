@@ -5,8 +5,8 @@ import { useAuth } from '../context/AuthContext';
 // Qué rutas puede ver cada rol
 const ACCESO: Record<string, string[]> = {
   Compras:  ['/catalogo', '/carrito', '/solicitudes', '/ordenes', '/pagos', '/evaluacion'],
-  Finanzas: ['/solicitudes', '/ordenes', '/pagos'],
-  Gerencia: ['/solicitudes', '/ordenes', '/pagos'],
+  Finanzas: ['/solicitudes', '/ordenes', '/pagos', '/contratos', '/presupuesto'],
+  Gerencia: ['/solicitudes', '/ordenes', '/pagos', '/proveedores', '/productos', '/reportes', '/presupuesto'],
 };
 
 const ProtectedRoute: React.FC = () => {

@@ -17,7 +17,9 @@ export interface Proveedor {
   email: string;
   categoria: string;
   puntajeTotal: number;
-  estado: 'activo' | 'inactivo';
+  estado: 'activo' | 'inactivo' | 'Evaluación';
+  logoUrl?: string;
+  createdAt?: string;
 }
 
 export interface ProductoCatalogo {
@@ -75,7 +77,8 @@ export interface Contrato {
   monto: number;
   idProveedor: number;
   nombreProveedor: string;
-  estado: 'Vigente' | 'Vencido' | 'Por vencer';
+  estado: 'Vigente' | 'Vencido' | 'Por vencer' | 'Por Renovar';
+  documentoUrl?: string;
 }
 
 export interface Pago {
